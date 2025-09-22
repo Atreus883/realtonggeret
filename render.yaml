@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ci4-app
+    env: php
+    buildCommand: composer install --no-dev --optimize-autoloader
+    startCommand: php spark serve --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CI_ENVIRONMENT
+        value: production
+      - key: APP_BASEURL
+        generateValue: true
+      - key: DB_HOSTNAME
+        value: sql305.infinityfree.com
+      - key: DB_DATABASE
+        value: if0_39998093_tonggeretdb
+      - key: DB_USERNAME
+        value: if0_39998093
+      - key: DB_PASSWORD
+        value: OqWyb6AWlC
+      - key: DB_PORT
+        value: 3306
